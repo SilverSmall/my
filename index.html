@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#12121f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Фітнес-снейки — трекер активності</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>Фітнес-снейки</h1>
+            <p class="date" id="todayDate"></p>
+        </header>
+
+        <!-- Статистика за сьогодні — завжди видима -->
+        <section class="today-stats" id="todayStats">
+            <div class="today-stats-header">
+                <h2>Сьогодні</h2>
+                <button type="button" class="btn-ghost btn-sm" id="refreshStatsBtn" title="Оновити">↻</button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Присідання</span>
+                    <span class="stat-value" id="statSquats">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Планка</span>
+                    <span class="stat-value" id="statPlank">0 сек</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Прес</span>
+                    <span class="stat-value" id="statAbs">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Прогулянка</span>
+                    <span class="stat-value stat-value-sm" id="statWalk">—</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Головне меню -->
+        <nav class="menu" aria-label="Додати активність">
+            <button type="button" class="menu-btn" data-type="squats">
+                <span class="menu-icon">🦵</span>
+                <span class="menu-text">Присідання</span>
+            </button>
+            <button type="button" class="menu-btn" data-type="plank">
+                <span class="menu-icon">🧱</span>
+                <span class="menu-text">Планка</span>
+            </button>
+            <button type="button" class="menu-btn" data-type="abs">
+                <span class="menu-icon">🔥</span>
+                <span class="menu-text">Прес</span>
+            </button>
+            <button type="button" class="menu-btn" data-type="walk">
+                <span class="menu-icon">🚶</span>
+                <span class="menu-text">Прогулянка</span>
+            </button>
+        </nav>
+
+        <!-- Останні записи -->
+        <section class="recent">
+            <h2>Останні записи</h2>
+            <ul class="recent-list" id="recentList">
+                <li class="recent-empty">Поки нічого не записано</li>
+            </ul>
+        </section>
+
+        <!-- Прогрес -->
+        <section class="progress-section">
+            <div class="tabs">
+                <button type="button" class="tab active" data-period="week">Тиждень</button>
+                <button type="button" class="tab" data-period="month">Місяць</button>
+            </div>
+            <div class="progress-table-wrap">
+                <table class="progress-table" id="progressTable">
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>🦵</th>
+                            <th>🧱</th>
+                            <th>🔥</th>
+                            <th>🚶</th>
+                        </tr>
+                    </thead>
+                    <tbody id="progressBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Нагадування -->
+        <section class="reminder-section">
+            <label class="reminder-toggle">
+                <input type="checkbox" id="reminderEnabled">
+                <span>Нагадування про перерву</span>
+            </label>
+            <div class="reminder-options" id="reminderOptions">
+                <label class="reminder-interval">
+                    Кожні
+                    <select id="reminderInterval">
+                        <option value="30">30 хв</option>
+                        <option value="45" selected>45 хв</option>
+                        <option value="60">60 хв</option>
+                        <option value="90">90 хв</option>
+                    </select>
+                </label>
+                <label class="reminder-sound-toggle">
+                    <input type="checkbox" id="reminderSound" checked>
+                    <span>🔔 Звук</span>
+                </label>
+                <button type="button" class="btn-ghost btn-sm" id="testReminderBtn">Перевірити</button>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <button type="button" class="btn-danger btn-sm" id="clearTodayBtn">Очистити сьогодні</button>
+        </footer>
+    </div>
+
+    <!-- Модальне вікно вводу -->
+    <div class="modal-overlay hidden" id="inputModal" role="dialog" aria-modal="true">
+        <div class="modal">
+            <h3 id="modalTitle">Додати</h3>
+            <form id="inputForm">
+                <div class="form-group hidden" id="unitGroup">
+                    <label>Одиниця виміру</label>
+                    <div class="radio-row">
+                        <label class="radio-label">
+                            <input type="radio" name="unit" value="a" checked>
+                            <span id="unitLabelA"></span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="unit" value="b">
+                            <span id="unitLabelB"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="valueInput" id="valueLabel">Значення</label>
+                    <input type="number" id="valueInput" min="1" step="1" inputmode="numeric" enterkeyhint="done" required autofocus>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-ghost" id="modalCancel">Скасувати</button>
+                    <button type="submit" class="btn-primary">Зберегти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Спливаюче нагадування -->
+    <div class="toast hidden" id="reminderToast" role="alert">
+        <span class="toast-icon">💪</span>
+        <div class="toast-body">
+            <strong>Час для фітнес-снейку!</strong>
+            <p>Відірвися від екрана — зроби підхід: присідання, планку або прес.</p>
+        </div>
+        <button type="button" class="toast-close" id="toastClose" aria-label="Закрити">×</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

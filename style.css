@@ -1,0 +1,718 @@
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #12121f;
+    --surface: #1e1e30;
+    --surface-2: #26263a;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #eaeaf0;
+    --text-muted: #8888a0;
+    --accent: #5b8def;
+    --accent-hover: #7aa3f5;
+    --success: #3dd68c;
+    --danger: #ef5f6f;
+    --radius: 12px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --touch-min: 44px;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+}
+
+body.modal-open {
+    overflow: hidden;
+    touch-action: none;
+}
+
+.app {
+    max-width: 480px;
+    margin: 0 auto;
+    padding:
+        calc(0.75rem + var(--safe-top))
+        calc(0.85rem + var(--safe-right))
+        calc(1.5rem + var(--safe-bottom))
+        calc(0.85rem + var(--safe-left));
+}
+
+.header {
+    text-align: center;
+    padding: 0.25rem 0 0.85rem;
+}
+
+.header h1 {
+    font-size: clamp(1.35rem, 5vw, 1.55rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.date {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    margin-top: 0.2rem;
+}
+
+/* Статистика */
+.today-stats {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.85rem;
+}
+
+.today-stats-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.65rem;
+}
+
+.today-stats h2 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.stat-card {
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 0.65rem 0.75rem;
+    min-height: 3.5rem;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 0.2rem;
+}
+
+.stat-value {
+    font-size: clamp(1.15rem, 4.5vw, 1.35rem);
+    font-weight: 700;
+    color: var(--success);
+    word-break: break-word;
+}
+
+.stat-value-sm {
+    font-size: clamp(0.85rem, 3.5vw, 0.95rem);
+    line-height: 1.35;
+}
+
+/* Меню — великі зони натискання */
+.menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+    margin-bottom: 0.85rem;
+}
+
+.menu-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-height: var(--touch-min);
+    padding: 1rem 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    font-family: inherit;
+    touch-action: manipulation;
+    user-select: none;
+}
+
+.menu-btn:hover,
+.menu-btn:focus-visible {
+    border-color: var(--accent);
+    background: var(--surface-2);
+    outline: none;
+}
+
+.menu-btn:active {
+    transform: scale(0.97);
+    background: var(--surface-2);
+}
+
+.menu-icon {
+    font-size: 1.75rem;
+    line-height: 1;
+}
+
+.menu-text {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Останні записи */
+.recent {
+    margin-bottom: 0.85rem;
+}
+
+.recent h2 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.recent-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-height: min(180px, 28vh);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 0.75rem;
+    min-height: var(--touch-min);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.875rem;
+}
+
+.recent-item-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.recent-item-left span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.recent-time {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.recent-empty {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    padding: 0.75rem;
+    text-align: center;
+}
+
+/* Прогрес */
+.progress-section {
+    margin-bottom: 0.85rem;
+}
+
+.tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.tab {
+    flex: 1;
+    min-height: var(--touch-min);
+    padding: 0.5rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.progress-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    scrollbar-width: thin;
+}
+
+.progress-table {
+    width: 100%;
+    min-width: 300px;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+
+.progress-table th,
+.progress-table td {
+    padding: 0.55rem 0.5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.progress-table th {
+    background: var(--surface);
+    color: var(--text-muted);
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.progress-table td:first-child,
+.progress-table th:first-child {
+    text-align: left;
+    white-space: nowrap;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--bg);
+    box-shadow: 2px 0 6px rgba(0, 0, 0, 0.15);
+}
+
+.progress-table th:first-child {
+    background: var(--surface);
+    z-index: 3;
+}
+
+.progress-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.progress-table .today-row {
+    background: rgba(91, 141, 239, 0.12);
+}
+
+.progress-table .today-row td:first-child {
+    background: rgba(91, 141, 239, 0.12);
+    font-weight: 600;
+    color: var(--accent);
+}
+
+/* Нагадування */
+.reminder-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.85rem;
+}
+
+.reminder-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    min-height: var(--touch-min);
+}
+
+.reminder-toggle input {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+}
+
+.reminder-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.reminder-interval {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.reminder-options select {
+    padding: 0.45rem 0.6rem;
+    min-height: 36px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.875rem;
+}
+
+.reminder-sound-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    min-height: 36px;
+    padding: 0.25rem 0;
+}
+
+.reminder-sound-toggle input {
+    accent-color: var(--accent);
+}
+
+.footer {
+    text-align: center;
+    padding-bottom: 0.25rem;
+}
+
+/* Кнопки */
+.btn-primary,
+.btn-ghost,
+.btn-danger {
+    touch-action: manipulation;
+    min-height: var(--touch-min);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    padding: 0.65rem 1.15rem;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary:active {
+    opacity: 0.9;
+}
+
+.btn-ghost {
+    padding: 0.5rem 0.85rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.btn-sm {
+    min-height: 36px;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
+}
+
+.btn-danger {
+    padding: 0.55rem 1rem;
+    background: transparent;
+    border: 1px solid rgba(239, 95, 111, 0.4);
+    border-radius: 10px;
+    color: var(--danger);
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+/* Модальне вікно — bottom sheet на мобільних */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    z-index: 100;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 1rem 1.15rem calc(1.15rem + var(--safe-bottom));
+    width: 100%;
+    max-width: 480px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    animation: sheetUp 0.28s ease-out;
+}
+
+.modal::before {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    margin: 0 auto 0.85rem;
+}
+
+.modal h3 {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 0.9rem;
+}
+
+.form-group.hidden {
+    display: none;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+}
+
+.form-group input[type="number"] {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1.125rem;
+    min-height: var(--touch-min);
+}
+
+.form-group input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.radio-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    min-height: var(--touch-min);
+    padding: 0.25rem 0;
+}
+
+.radio-label input {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--accent);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 0.55rem;
+    margin-top: 1rem;
+}
+
+.modal-actions .btn-ghost,
+.modal-actions .btn-primary {
+    flex: 1;
+}
+
+/* Toast нагадування */
+.toast {
+    position: fixed;
+    top: calc(0.75rem + var(--safe-top));
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    max-width: 420px;
+    width: calc(100% - 1.5rem - var(--safe-left) - var(--safe-right));
+    padding: 0.9rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    z-index: 200;
+    animation: toastIn 0.35s ease-out;
+}
+
+.toast.hidden {
+    display: none;
+}
+
+.toast.toast-pulse {
+    animation: toastIn 0.35s ease-out, toastPulse 0.6s ease-in-out 0.1s 2;
+}
+
+.toast-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+
+.toast-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-body strong {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 0.15rem;
+}
+
+.toast-body p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.15rem;
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: -0.5rem -0.35rem -0.5rem 0;
+}
+
+@keyframes sheetUp {
+    from { transform: translateY(100%); opacity: 0.5; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@keyframes toastPulse {
+    0%, 100% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45); }
+    50% { box-shadow: 0 8px 32px rgba(91, 141, 239, 0.55), 0 0 0 3px rgba(91, 141, 239, 0.25); }
+}
+
+/* Планшет і десктоп */
+@media (min-width: 520px) {
+    .modal-overlay {
+        align-items: center;
+        padding: 1rem;
+    }
+
+    .modal {
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        animation: fadeIn 0.2s ease-out;
+    }
+
+    .modal::before {
+        display: none;
+    }
+
+    .toast {
+        top: auto;
+        bottom: calc(1rem + var(--safe-bottom));
+        animation: slideUp 0.35s ease-out;
+    }
+
+    .toast.toast-pulse {
+        animation: slideUp 0.35s ease-out, toastPulse 0.6s ease-in-out 0.1s 2;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@media (max-width: 380px) {
+    .menu-text { font-size: 0.8rem; }
+    .reminder-options { flex-direction: column; align-items: stretch; }
+    .reminder-options .btn-ghost { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
